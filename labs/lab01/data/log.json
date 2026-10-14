@@ -1,0 +1,68 @@
+[
+    {
+        "event": "login",
+        "user": "sysadmin02",
+        "result": "success",
+        "timestamp": "2026-10-09 17:27:35",
+        "args": [
+            "sysadmin02",
+            "AdminSecret#2026"
+        ],
+        "kwargs": {}
+    },
+    {
+        "event": "login",
+        "user": "analyst234",
+        "result": "failure",
+        "timestamp": "2026-10-09 17:27:35",
+        "args": [
+            "analyst234",
+            "WrongPassword111"
+        ],
+        "kwargs": {}
+    },
+    {
+        "event": "login",
+        "user": "developer567",
+        "result": "success",
+        "timestamp": "2026-10-09 17:27:35",
+        "args": [
+            "developer567",
+            "DevCode@Strong9"
+        ],
+        "kwargs": {}
+    },
+    {
+        "event": "login",
+        "user": "intern890",
+        "result": "failure",
+        "timestamp": "2026-10-09 17:27:35",
+        "args": [
+            "intern890",
+            "short123"
+        ],
+        "kwargs": {}
+    },
+    {
+        "event": "login",
+        "user": "unknown_usr",
+        "result": "failure",
+        "timestamp": "2026-10-09 17:27:35",
+        "args": [
+            "unknown_usr",
+            "SomeValidPass!1"
+        ],
+        "kwargs": {}
+    },
+    {
+        "event": "login",
+        "user": "",
+        "result": "failure",
+        "timestamp": "2026-10-09 17:27:35",
+        "args": [
+            "",
+            "AdminSecret#2026"
+        ],
+        "kwargs": {}
+    }
+]

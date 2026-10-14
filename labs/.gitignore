@@ -1,0 +1,15 @@
+# Середовища розробки
+.idea/
+
+# Python та віртуальні середовища
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+
+# Кеш лінтера Ruff
+.ruff_cache/
+
+# Дані лабораторних робіт 
+labs/lab01/data/

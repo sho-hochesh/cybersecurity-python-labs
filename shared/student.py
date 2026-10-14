@@ -1,0 +1,3 @@
+STUDENT_NAME = "Маленко Максим"
+GROUP_NAME = "КБ-208"
+VARIANT_NUMBER = 2

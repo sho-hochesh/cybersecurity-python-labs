@@ -1,0 +1,32 @@
+{
+    "README.txt": {
+        "filepath": "README.txt",
+        "file_hash": "b9cd95702f1623b351d18f2ba245292eb28cd3d85197caa21cc355ac197a0e64",
+        "size": 42,
+        "mod_date": "2026-10-14T16:40:42.954171+00:00"
+    },
+    "config\\app.conf": {
+        "filepath": "config\\app.conf",
+        "file_hash": "f866bee313af7edd025e959d5d9f7e0d498c047202a4c4b51e19daa8e9a926de",
+        "size": 48,
+        "mod_date": "2026-10-14T16:40:42.962106+00:00"
+    },
+    "config\\firewall.conf": {
+        "filepath": "config\\firewall.conf",
+        "file_hash": "a3a361f90ba3fc0879419c6078873395dacec437e73818c2830216be30512678",
+        "size": 32,
+        "mod_date": "2026-10-14T16:40:42.968830+00:00"
+    },
+    "new\\agent.conf": {
+        "filepath": "new\\agent.conf",
+        "file_hash": "6d310def326c890943373de55b489999b2361bff27db978853e52abb237bcfac",
+        "size": 25,
+        "mod_date": "2026-10-14T16:40:42.978482+00:00"
+    },
+    "scripts\\backup.sh": {
+        "filepath": "scripts\\backup.sh",
+        "file_hash": "cdbe633f90fac9474a7b22f26f4955110e589e1c8750df1f242a182cdd0c33c5",
+        "size": 44,
+        "mod_date": "2026-10-14T16:40:42.990697+00:00"
+    }
+}
