@@ -1,6 +1,6 @@
-"""ЛР №5: HTML-сторінки → чисті таблиці, групові зведення та кореляція.
+"""ЛР №5: аналіз HTML-сторінок оголошень оренди житла.
 
-Запуск із кореня репозиторію:
+Запуск:
     python -m labs.lab05.main --input-dir labs/lab05/data/variant_02 \
         --output-dir labs/lab05/results/run_01
 """
@@ -13,13 +13,12 @@ from pathlib import Path
 from labs.lab05 import analysis, parsing
 from shared.student import VARIANT_NUMBER
 
-# Налаштування лише МОГО варіанта (усі 15 реалізовувати не потрібно).
 VARIANT_SETTINGS = {
     2: {
         "domain": "Оренда житла: оголошення",
         "x_label": "Площа, м²",
         "y_label": "Місячна орендна плата, грн",
-        "threshold": 20000,  # T: відбираємо оголошення з платою від 20000 грн
+        "threshold": 20000,
     },
 }
 
@@ -27,7 +26,6 @@ OUTPUT_FILES = ("clean.csv", "rejected.csv", "group_summary.csv", "summary.json"
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    """Створює парсер аргументів командного рядка."""
     parser = argparse.ArgumentParser(
         description="Парсинг HTML-сторінок і аналіз даних (ЛР №5)."
     )
@@ -35,30 +33,28 @@ def _build_parser() -> argparse.ArgumentParser:
         "--input-dir",
         required=True,
         type=Path,
-        help="Каталог із page_1.html і page_2.html свого варіанта.",
+        help="Каталог із page_1.html і page_2.html.",
     )
     parser.add_argument(
         "--output-dir",
         required=True,
         type=Path,
-        help="НОВИЙ або порожній каталог для результатів.",
+        help="Новий або порожній каталог для результатів.",
     )
     return parser
 
 
 def _error(message: str) -> None:
-    """Виводить зрозуміле повідомлення про помилку в stderr (без traceback)."""
     print(f"Помилка: {message}", file=sys.stderr)
 
 
 def _check_output_dir(output_dir: Path) -> str | None:
-    """Повертає текст помилки, якщо каталог результатів використати не можна."""
+    """Повертає текст помилки, якщо каталог результатів не підходить."""
     if not output_dir.exists():
-        return None  # створимо його пізніше, вже під час запису
+        return None
     if not output_dir.is_dir():
         return f"шлях для результатів існує, але це не каталог: {output_dir}"
     if any(output_dir.iterdir()):
-        # Захист попередніх результатів: у непорожній каталог НЕ пишемо.
         return (
             f"каталог результатів непорожній: {output_dir}. "
             "Вкажіть новий або порожній каталог (наприклад, results/run_02)."
@@ -67,13 +63,12 @@ def _check_output_dir(output_dir: Path) -> str | None:
 
 
 def run(input_dir: Path, output_dir: Path, variant: int, threshold: float) -> int:
-    """Уся послідовність роботи: читання → очищення → аналіз → запис."""
+    """Читання, очищення, аналіз і запис результатів."""
     output_problem = _check_output_dir(output_dir)
     if output_problem:
         _error(output_problem)
         return 1
 
-    # ---- 1. Читання і парсинг (Завдання 1) ----------------------------------
     try:
         raw = parsing.load_raw_table(input_dir)
     except parsing.PageStructureError as exc:
@@ -83,9 +78,7 @@ def run(input_dir: Path, output_dir: Path, variant: int, threshold: float) -> in
         _error(str(exc))
         return 1
 
-    # ---- 2–4. Очищення, зведення, NumPy, кореляція (Завдання 2–4) ------------
-    # Усе рахуємо В ПАМ'ЯТІ, і лише потім пишемо файли: якщо аналіз впаде,
-    # на диску не залишиться "половинчастого" результату.
+    # спочатку все рахуємо, а файли пишемо лише в кінці
     try:
         cleaned = analysis.clean_records(raw)
         if cleaned.quality["clean_count"] == 0:
@@ -97,8 +90,6 @@ def run(input_dir: Path, output_dir: Path, variant: int, threshold: float) -> in
         summary = analysis.build_summary(
             variant, threshold, cleaned.quality, numbers, correlation
         )
-        # allow_nan=False: якщо раптом десь NaN/inf — отримаємо ValueError,
-        # а не "зламаний" JSON. None записується як null.
         summary_json = json.dumps(
             summary, ensure_ascii=False, indent=2, allow_nan=False
         )
@@ -106,7 +97,6 @@ def run(input_dir: Path, output_dir: Path, variant: int, threshold: float) -> in
         _error(f"помилка обчислення — {exc}")
         return 1
 
-    # Готуємо тексти всіх файлів заздалегідь (CSV без індексу pandas).
     contents = {
         "clean.csv": cleaned.clean.to_csv(index=False, date_format="%Y-%m-%d"),
         "rejected.csv": cleaned.rejected.to_csv(index=False),
@@ -114,7 +104,6 @@ def run(input_dir: Path, output_dir: Path, variant: int, threshold: float) -> in
         "summary.json": summary_json + "\n",
     }
 
-    # ---- 5. Запис результатів (Завдання 5) -----------------------------------
     try:
         output_dir.mkdir(parents=True, exist_ok=True)
         for file_name in OUTPUT_FILES:
@@ -124,11 +113,10 @@ def run(input_dir: Path, output_dir: Path, variant: int, threshold: float) -> in
     except OSError as exc:
         _error(
             f"не вдалося записати результати в {output_dir} ({exc}). "
-            "Результат НЕПОВНИЙ."
+            "Результат неповний."
         )
         return 1
 
-    # Повідомлення про успіх — тільки ПІСЛЯ запису всіх чотирьох файлів.
     quality = cleaned.quality
     print(f"Готово. Результати записано в {output_dir}")
     print(
@@ -144,7 +132,6 @@ def run(input_dir: Path, output_dir: Path, variant: int, threshold: float) -> in
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Точка входу: читає аргументи, бере налаштування варіанта, запускає run()."""
     args = _build_parser().parse_args(argv)
 
     settings = VARIANT_SETTINGS.get(VARIANT_NUMBER)
@@ -158,6 +145,5 @@ def main(argv: list[str] | None = None) -> int:
     return run(args.input_dir, args.output_dir, VARIANT_NUMBER, settings["threshold"])
 
 
-# Обробка запускається ТІЛЬКИ при python -m labs.lab05.main, а не при import.
 if __name__ == "__main__":
     raise SystemExit(main())
